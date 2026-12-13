@@ -1,0 +1,45 @@
+{
+  "name": "fe-inspector",
+  "displayName": "FE Inspector",
+  "description": "Browser panel for local dev sites: pick DOM elements, describe the changes and hand them to any AI agent.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/brydlstepan/FE-inspector.git" },
+  "homepage": "https://github.com/brydlstepan/FE-inspector",
+  "bugs": { "url": "https://github.com/brydlstepan/FE-inspector/issues" },
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "feInspector.open", "title": "FE Inspector: Open Browser" },
+      { "command": "feInspector.copyMcpInstructions", "title": "FE Inspector: Copy MCP install instructions" }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "feInspector", "title": "FE Inspector", "icon": "media/icon.svg" }
+      ]
+    },
+    "views": {
+      "feInspector": [
+        { "id": "feInspector.launcher", "name": "FE Inspector" }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "feInspector.launcher",
+        "contents": "Pick elements on your local dev site, describe the changes and send them to an AI agent.\n[Open FE Inspector](command:feInspector.open)\n[Copy MCP install instructions](command:feInspector.copyMcpInstructions)"
+      }
+    ],
+    "configuration": {
+      "title": "FE Inspector",
+      "properties": {
+        "feInspector.file": {
+          "type": "string",
+          "default": "temp/fe-inspector.md",
+          "description": "Markdown file (relative to the workspace folder) where picked elements and notes are collected."
+        }
+      }
+    }
+  }
+}
